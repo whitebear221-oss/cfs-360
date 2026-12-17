@@ -61,9 +61,9 @@ header h1 .nl{display:block}
 .card .item{background:#fff}.card .note{color:#e3120b;font-weight:600}
 .card .prog-bar{background:#e3ecf0}
 .card .item,.card .note,.card .back{border-color:#d5dde2}
-.card .item{border-left-color:var(--c)}.card .item.done{border-left-color:#9aa6ae}
+.card .item{border-left-color:var(--c)}
 .card .prog-bar i{background:#121212}
-.card .go{background:var(--c);color:#fff}
+.card .go{background:#121212;color:#fff}
 .card .done .go{background:#fff;color:#121212}
 .card .back{color:#121212}
 @media(max-width:600px){.card{padding:20px}}
@@ -116,11 +116,9 @@ header h1 .nl{display:block}
 .prog small{display:block;margin-top:6px;color:var(--sub);font-size:14px}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:16px 18px;border:1px solid var(--rule);border-left:8px solid var(--c);background:var(--bg)}
-.item.done{border-left-color:#9aa6ae}
 @media(max-width:520px){.item{grid-template-columns:minmax(0,1fr)}}
 .who{display:flex;flex-direction:column;gap:2px}
-.rel{align-self:flex-start;font-size:14px;font-weight:600;color:#fff;background:var(--c);padding:3px 10px;margin-bottom:4px}
-.rel b{font-weight:800}
+.rel{font-size:14px;font-weight:600;color:#4a5560}
 .name{font-size:24px;font-weight:800;letter-spacing:-.01em}
 .desc{font-size:14px;color:var(--sub)}
 .state{font-size:13px;font-weight:700;color:#4a5560}
@@ -197,19 +195,20 @@ const CONFIG = {
   logUrl: '',
   // 관계별 진단 링크 — 명단의 링크 대신 이 값이 사용됩니다
   links: {
-    '본인':   'https://i.listovey.com/r/DviA9',
-    '상사':   'https://i.listovey.com/r/JcO8c',
-    '동료':   'https://i.listovey.com/r/tcwt6',
+    '본인':  'https://i.listovey.com/r/DviA9',
+    '상사':  'https://i.listovey.com/r/JcO8c',
+    '동료':  'https://i.listovey.com/r/tcwt6',
     '구성원': 'https://i.listovey.com/r/U86AD'
   },
   // 관계별 표시 문구와 정렬 순서
-  // ※ 관계는 '진단자가 진단대상자의 ○○'라는 뜻입니다 (예: 상사 = 내가 대상자의 상사)
-  //   label의 {name} 자리에 진단대상자 이름이 들어갑니다
+  // ※ 관계는 '진단대상자가 진단자의 ○○'라는 뜻입니다 (예: 상사 = 대상자가 나의 상사)
+  //   label의 {me} 자리에 응답자(진단자), {name} 자리에 진단대상자 이름이 들어갑니다
+  //   color는 대상자 칸 왼쪽 세로 띠 색입니다
   relInfo: {
-    '본인':   { label: '나는 진단대상자 본인입니다',  desc: '나 자신에 대한 진단입니다',          color: '#e3120b' },
-    '상사':   { label: '나는 {name}님의 상사입니다',   desc: '나의 구성원(팀원)에 대한 진단입니다', color: '#1f5fbf' },
-    '동료':   { label: '나는 {name}님의 동료입니다',   desc: '나의 동료에 대한 진단입니다',          color: '#1d7a4a' },
-    '구성원': { label: '나는 {name}님의 구성원입니다', desc: '나의 상사(리더)에 대한 진단입니다',    color: '#7b3fb8' }
+    '본인':   { label: '{me}님 본인 진단입니다',          desc: '나 자신에 대한 진단입니다',          color: '#e3120b' },
+    '상사':   { label: '{name}님은 {me}님의 상사입니다',   desc: '나의 상사(리더)에 대한 진단입니다',    color: '#1f5fbf' },
+    '동료':   { label: '{name}님은 {me}님의 동료입니다',   desc: '나의 동료에 대한 진단입니다',          color: '#1d7a4a' },
+    '구성원': { label: '{name}님은 {me}님의 구성원입니다', desc: '나의 구성원(팀원)에 대한 진단입니다', color: '#7b3fb8' }
   },
   order: ['본인', '상사', '동료', '구성원'],
   contact: 'IGM세계경영연구원 김화평 책임연구원 (010-6546-7511, hpkim1@igm.or.kr)'
@@ -219,16 +218,15 @@ const CONFIG = {
    ▼ 명단 [사번, 진단자, 진단대상자, 관계]  — 실제 명단으로 교체하는 부분
    ===================================================================== */
 const ROSTER = [
-["igm00001","선우진","선우진","본인"],["igm00001","선우진","김민경","동료"],
-["igm00002","김민경","김민경","본인"],["igm00002","김민경","선우진","상사"],
-["igm00003","백재영","백재영","본인"],["igm00003","백재영","선우진","동료"],["igm00003","백재영","정해진","동료"],
-["igm00004","정해진","백재영","동료"],
-["igm00005","김초록","선우진","구성원"],
-["igm00006","전민경","전민경","본인"],["igm00006","전민경","선우진","구성원"],
-["igm00007","이정민","선우진","구성원"],["igm00007","이정민","이정민","본인"],["igm00007","이정민","김민경","상사"],
-["igm00008","김지연","선우진","구성원"],
-["igm00009","우보은","선우진","상사"],["igm00009","우보은","우보은","본인"],["igm00009","우보은","이정민","구성원"],
-["igm00010","김화평","선우진","동료"],["igm00010","김화평","우보은","구성원"],["igm00010","김화평","김화평","본인"]
+["igm00001","선우진","선우진","본인"],["igm00001","선우진","조승용","상사"],["igm00001","선우진","김민경","동료"],
+["igm00002","김민경","김민경","본인"],["igm00002","김민경","선우진","동료"],["igm00002","김민경","조승용","상사"],
+["igm00003","백재영","백재영","본인"],["igm00003","백재영","김민경","상사"],["igm00003","백재영","우보은","동료"],
+["igm00005","김초록","선우진","상사"],
+["igm00006","전민경","김초록","동료"],["igm00006","전민경","선우진","상사"],
+["igm00007","이정민","이정민","본인"],["igm00007","이정민","김민경","상사"],["igm00007","이정민","우보은","동료"],
+["igm00008","김지연","선우진","상사"],
+["igm00009","우보은","우보은","본인"],["igm00009","우보은","김민경","상사"],["igm00009","우보은","이정민","동료"],
+["igm00010","김화평","김화평","본인"],["igm00010","김화평","선우진","상사"],["igm00010","김화평","우보은","동료"]
 ];
 /* ===================================================================== */
 
@@ -287,7 +285,7 @@ function render() {
   const items = rows.map((r, i) => {
     const [, , tgt, rel] = r;
     const info = CONFIG.relInfo[rel] || { label: rel, desc: '', color: '#2e6f8e' };
-    const label = esc(info.label).replace('{name}', '<b>' + esc(tgt) + '</b>');
+    const label = esc(info.label).replace('{me}', esc(name)).replace('{name}', esc(tgt));
     const t = done[itemKey(sid, tgt, rel)];
     const href = linkFor(sid, name, tgt, rel);
     const cls = ['item', t ? 'done' : ''].join(' ');
