@@ -61,7 +61,9 @@ header h1 .nl{display:block}
 .card .item{background:#fff}.card .note{color:#e3120b;font-weight:600}
 .card .prog-bar{background:#e3ecf0}
 .card .item,.card .note,.card .back{border-color:#d5dde2}
-.card .go{background:#121212;color:#fff}
+.card .item{border-left-color:var(--c)}.card .item.done{border-left-color:#9aa6ae}
+.card .prog-bar i{background:#121212}
+.card .go{background:var(--c);color:#fff}
 .card .done .go{background:#fff;color:#121212}
 .card .back{color:#121212}
 @media(max-width:600px){.card{padding:20px}}
@@ -113,16 +115,15 @@ header h1 .nl{display:block}
 .prog-bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
 .prog small{display:block;margin-top:6px;color:var(--sub);font-size:14px}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:16px 18px;border:1px solid var(--rule);border-left:6px solid var(--slate);background:var(--bg)}
-.item.self{border-left-color:var(--red)}
-.item.done{border-left-color:var(--ok)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:16px 18px;border:1px solid var(--rule);border-left:8px solid var(--c);background:var(--bg)}
+.item.done{border-left-color:#9aa6ae}
 @media(max-width:520px){.item{grid-template-columns:minmax(0,1fr)}}
 .who{display:flex;flex-direction:column;gap:2px}
-.rel{font-size:13px;font-weight:700;color:var(--slate)}
-.self .rel{color:var(--red)}
+.rel{align-self:flex-start;font-size:14px;font-weight:600;color:#fff;background:var(--c);padding:3px 10px;margin-bottom:4px}
+.rel b{font-weight:800}
 .name{font-size:24px;font-weight:800;letter-spacing:-.01em}
 .desc{font-size:14px;color:var(--sub)}
-.state{font-size:13px;font-weight:700;color:var(--ok)}
+.state{font-size:13px;font-weight:700;color:#4a5560}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;white-space:nowrap}
 .done .go{background:transparent;color:var(--ink);border:1px solid var(--rule)}
 .note{margin-top:18px;font-size:14px;color:var(--sub);border-top:1px solid var(--rule);padding-top:14px}
@@ -202,11 +203,13 @@ const CONFIG = {
     '구성원': 'https://i.listovey.com/r/U86AD'
   },
   // 관계별 표시 문구와 정렬 순서
+  // ※ 관계는 '진단자가 진단대상자의 ○○'라는 뜻입니다 (예: 상사 = 내가 대상자의 상사)
+  //   label의 {name} 자리에 진단대상자 이름이 들어갑니다
   relInfo: {
-    '본인':   { label: '본인 진단',   desc: '나 자신에 대한 진단입니다' },
-    '상사':   { label: '상사 진단',   desc: '나의 상사에 대한 진단입니다' },
-    '동료':   { label: '동료 진단',   desc: '나의 동료에 대한 진단입니다' },
-    '구성원': { label: '구성원 진단', desc: '나의 구성원(팀원)에 대한 진단입니다' }
+    '본인':   { label: '나는 진단대상자 본인입니다',  desc: '나 자신에 대한 진단입니다',          color: '#e3120b' },
+    '상사':   { label: '나는 {name}님의 상사입니다',   desc: '나의 구성원(팀원)에 대한 진단입니다', color: '#1f5fbf' },
+    '동료':   { label: '나는 {name}님의 동료입니다',   desc: '나의 동료에 대한 진단입니다',          color: '#1d7a4a' },
+    '구성원': { label: '나는 {name}님의 구성원입니다', desc: '나의 상사(리더)에 대한 진단입니다',    color: '#7b3fb8' }
   },
   order: ['본인', '상사', '동료', '구성원'],
   contact: 'IGM세계경영연구원 김화평 책임연구원 (010-6546-7511, hpkim1@igm.or.kr)'
@@ -283,13 +286,14 @@ function render() {
   const n = rows.filter(r => done[itemKey(sid, r[2], r[3])]).length;
   const items = rows.map((r, i) => {
     const [, , tgt, rel] = r;
-    const info = CONFIG.relInfo[rel] || { label: rel, desc: '' };
+    const info = CONFIG.relInfo[rel] || { label: rel, desc: '', color: '#2e6f8e' };
+    const label = esc(info.label).replace('{name}', '<b>' + esc(tgt) + '</b>');
     const t = done[itemKey(sid, tgt, rel)];
     const href = linkFor(sid, name, tgt, rel);
-    const cls = ['item', rel === '본인' ? 'self' : '', t ? 'done' : ''].join(' ');
-    return `<li class="${cls}">
+    const cls = ['item', t ? 'done' : ''].join(' ');
+    return `<li class="${cls}" style="--c:${esc(info.color)}">
       <div class="who">
-        <span class="rel">${esc(info.label)}</span>
+        <span class="rel">${label}</span>
         <span class="name">${esc(tgt)}</span>
         <span class="desc">${esc(info.desc)}</span>
         ${t ? `<span class="state">✔ 진행함 · ${esc(fmt(t))}</span>` : ''}
