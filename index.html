@@ -330,7 +330,7 @@ function render() {
       <small><b>${nSub}건 제출 완료</b> / 총 ${rows.length}건${nOpen ? ` · ${nOpen}건 진행 중(아직 제출 전)` : ''} · 대상자 이름을 꼭 확인한 뒤 [진단하기]를 눌러주세요</small>
     </div>
     <ul class="list">${items}</ul>
-    <p class="note">'진행함'은 진단 페이지를 열어본 기록이며, 완료된 것이 아닙니다. 진단 사이트에서 [제출]을 누르면 이 페이지로 돌아오고 '제출 완료'로 바뀝니다. 진단은 한 번에 한 명씩 진행해주세요.</p>`;
+    <p class="note">설문 마지막에 [제출]을 눌러야 '✔ 제출 완료'로 표시됩니다. 진단은 한 번에 한 명씩 진행해주세요.</p>`;
 }
 
 function show(rows, sidRaw) {
