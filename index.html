@@ -324,7 +324,7 @@ function lookup(sidRaw) {
 function linkFor(sid, name, tgt, rel, dept) {
   // links는 {관계: 링크} 또는 {부문: {관계: 링크}} 두 형태 모두 지원
   const L = CONFIG.links;
-  const k = ({ '상사': '구성원', '구성원': '상사' })[rel] || rel; const to = typeof L[k] === 'string' ? L[k] : ((L[dept] || {})[k] || ''); // 설문 제목은 '진단받는 사람' 기준이라 상사↔구성원 링크를 바꿔 연결
+  const to = typeof L[rel] === 'string' ? L[rel] : ((L[dept] || {})[rel] || '');
   if (!to) return '';
   if (!CONFIG.logUrl || !inArtifact) return to;
   const q = new URLSearchParams({ sid, name, tgt, rel, src: 'link', to });
