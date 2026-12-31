@@ -45,6 +45,7 @@ input{flex:1 1 220px;font:inherit;font-size:18px;min-height:52px;padding:10px 14
 .step h3{font-size:19px;font-weight:800;margin-bottom:6px}
 .step p{color:var(--sub);margin-bottom:14px}
 .step ul{margin:0 0 16px;padding-left:1.2em}.step li{margin-bottom:5px}
+.step p.warn{color:var(--red);font-size:20px;font-weight:800;line-height:1.4;margin:14px 0 0}
 .gate{border-left:5px solid var(--slate);background:var(--panel);padding:10px 14px;margin-bottom:14px;font-weight:600}.gate.end{border-color:var(--red)}
 .demo{background:#fff4d6;color:#5b4300;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
 footer{background:var(--ink);color:#fff;font-size:15px}
@@ -84,12 +85,12 @@ footer a{color:inherit}
       <p><span data-l="ko">PT 템플릿이 새 탭에서 열립니다. 본인 확인 화면이 나오면 회사 이메일(<b class="mail"></b>)로 진행해 주세요.</span><span data-l="en">Your Presentation Template opens in a new tab. If you are asked to verify your identity, use your company email (<b class="mail"></b>).</span></p>
       <div class="gate" id="gate" role="status"></div>
       <a class="btn" hidden id="folder" target="_blank" rel="noopener noreferrer"><span data-l="ko">내 파일 열어서 작성하기</span><span data-l="en">Open and edit my file</span></a>
+      <p class="warn"><span data-l="ko">다운로드하지 말고, 열린 파일에 바로 작성해 주세요.</span><span data-l="en">Do not download. Type directly in the file that opens.</span></p>
     </div>
     <div class="step">
       <h3><span data-l="ko">2. 열린 화면에서 바로 작성하기</span><span data-l="en">2. Edit in the browser</span></h3>
       <ul>
         <li><span data-l="ko">작성한 내용은 자동으로 저장됩니다. 파일을 따로 올리거나 보낼 필요가 없습니다.</span><span data-l="en">Your work is saved automatically. You do not need to upload or send the file.</span></li>
-        <li><b><span data-l="ko">노트북에 내려받거나 사본을 저장하지 마세요.</span><span data-l="en">Do not download the file or save a copy to your laptop.</span></b></li>
         <li><span data-l="ko">글자가 입력되지 않으면 화면 위쪽에서 편집 모드로 바꿔 주세요.</span><span data-l="en">If you cannot type, switch to editing mode at the top of the screen.</span></li>
       </ul>
     </div>
